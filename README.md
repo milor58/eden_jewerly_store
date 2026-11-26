@@ -9,8 +9,8 @@ Capstone project for Vasken Sarkis's Web Development course, by **Hussein Ezzedd
 
 ## Live URLs
 
-- **Front end (Vercel):** https://YOUR-SITE.vercel.app
-- **API (Render):** https://YOUR-API.onrender.com  (health check: `/api/health`)
+- **Front end (Render Static Site):** https://eden-jewerly.onrender.com
+- **API (Render Web Service):** https://eden-api-a622.onrender.com  (health check: https://eden-api-a622.onrender.com/api/health)
 
 > Render's free plan sleeps: the first request can take about 1 minute.
 
@@ -56,7 +56,7 @@ Capstone project for Vasken Sarkis's Web Development course, by **Hussein Ezzedd
 | PDF | pdf-lib in the browser (cart summary) |
 | Photos | ImageKit upload API, called from `server/src/config/imagekit.js` (multer, memory only, admin only, 10 MB max) |
 | Tests | Jest + Supertest (back end), Vitest + React Testing Library (front end) |
-| Deployment | Vercel (front end), Render (API), MongoDB Atlas (database) |
+| Deployment | Render Static Site (front end), Render Web Service (API), MongoDB Atlas (database) |
 
 ---
 
@@ -155,12 +155,13 @@ Removing a photo from a ring does not delete the file on ImageKit (delete it the
 1. **MongoDB Atlas** → Network Access → allow `0.0.0.0/0` (Render has changing IPs).
 2. **Render** (API) → New Web Service → this repo
    - Root directory: `server` · Build: `npm install` · Start: `npm start`
-   - Environment: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET` (32+ random chars), `CLIENT_ORIGIN=https://YOUR-SITE.vercel.app`, `IMAGEKIT_PRIVATE_KEY`
-   - Check `https://YOUR-API.onrender.com/api/health`
-3. **Vercel** (front end) → New Project → this repo
-   - Root directory: `client` · Framework: Vite
-   - Environment: `VITE_API_URL=https://YOUR-API.onrender.com` (no trailing slash), `VITE_WHATSAPP_NUMBER` (WhatsApp buttons)
-4. Put the Vercel URL in Render's `CLIENT_ORIGIN` (no trailing slash) and redeploy.
+   - Environment: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET` (32+ random chars), `CLIENT_ORIGIN=https://eden-jewerly.onrender.com`, `IMAGEKIT_PRIVATE_KEY`
+   - Check `https://eden-api-a622.onrender.com/api/health`
+3. **Render Static Site** (front end) → New → Static Site → this repo
+   - Root directory: `client` · Build: `npm install && npm run build` · Publish directory: `dist`
+   - Environment: `VITE_API_URL=https://eden-api-a622.onrender.com` (no trailing slash), `VITE_WHATSAPP_NUMBER=96171993378`
+   - Redirects/Rewrites: source `/*` → destination `/index.html`, action **Rewrite** (React Router pages work on refresh)
+4. Put the site URL in the API's `CLIENT_ORIGIN` (no trailing slash) and redeploy.
 5. Run the seed once against the Atlas database from your computer: `npm run seed`.
 
 Note: Render's free plan sleeps after inactivity, so the first request can take ~1 minute.
@@ -174,7 +175,7 @@ Note: Render's free plan sleeps after inactivity, so the first request can take 
 | 1 | Scaffold (client + server), routing, test route, `.env` ignored, wireframes, schema | `milestone-1` |
 | 2 | Back end: signup/login with bcrypt, JWT protected routes, CRUD, zod validation | `milestone-2` |
 | 3 | Front end connected to the API, auth UI, cart/orders, admin, third-party APIs, responsive | `milestone-3` |
-| 4 | Deployment: Vercel + Render + Atlas, live URLs in this README | `milestone-4` |
+| 4 | Deployment: Render (site + API) + Atlas, live URLs in this README | `milestone-4` |
 
 ---
 
